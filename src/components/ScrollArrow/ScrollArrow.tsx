@@ -12,9 +12,9 @@ export function ScrollArrow() {
       <div className="text-center mt-7">
         <button
             onClick ={scrollToBottom}
-            className="transition-transform duration-300 hover:scale-125"
+            className="transition-transform duration-300 hover:scale-125 text-primary"
         >
-            <ChevronDown size ={60} color="#8B8378"/>   
+            <ChevronDown size ={60} className="icon-primary"/>   
         </button>
       </div>
     );

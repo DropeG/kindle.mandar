@@ -1,13 +1,27 @@
 import './App.css'
-import {useState} from 'react'
+import { useEffect, useState } from 'react'
 import { Title } from "./components/Title/Title"
 import { Hero } from "./components/Hero/Hero"
 import { ScrollArrow } from './components/ScrollArrow/ScrollArrow';
 import { SearchSection } from "./components/SearchSection/SearchSection"
-import {Header} from "./components/Header/Header"
+import { Header } from "./components/Header/Header"
 
-function App() {
+interface AppProps {
+  initialTheme: 'light' | 'dark'
+}
+
+function App({ initialTheme }: AppProps) {
   const [isLogged, setIsLogged] = useState(false)
+  const [theme, setTheme] = useState<'light' | 'dark'>(initialTheme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
+  }
 
   const handleEmailSubmit = () => {
     setIsLogged(true);
@@ -18,10 +32,15 @@ function App() {
   }
  
   return (
-    <div className="min-h-screen bg-[#B7E2F3]">
+    <div className="min-h-screen bg-app transition-colors duration-500">
       <main className="container mx-auto px-4 pt-24 pb-12">
-        <section className='bg-[#B7E2F3]'>
-          <Header  isLogged={isLogged} onLogout={handleLogout}/> 
+        <section>
+          <Header
+            isLogged={isLogged}
+            onLogout={handleLogout}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+          /> 
         </section>
         <section className="max-w-4xl mx-auto">
           <Title />
@@ -31,7 +50,7 @@ function App() {
           
         </section>
 
-        <section className='h-screen w-full bg-[#B7E2F3]'>
+        <section className='min-h-screen w-full'>
           <SearchSection />
         </section>
       </main>

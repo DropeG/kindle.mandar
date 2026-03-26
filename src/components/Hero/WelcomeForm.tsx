@@ -12,18 +12,21 @@ export function WelcomeForm({onEmailSubmit, handleEmail}: WelcomeFormProps) {
   }
   
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="w-60 min-w-80 pl-4 py-4 rounded-xl bg-white/90 backdrop-blur-sm border-2 border-[#8B8378]/20 focus:outline-none transition-all">
+    <form  className="flex flex-col justify-center h-full space-y-4 w-full max-w-[450px]" onSubmit={handleSubmit}>
+      <div >
+          <h3 className="text-5xl font-bold text-primary">Tu Mail para mandar los libros...</h3>
+      </div>
+      <div className="relative w-60 min-w-80 pl-4 pr-20 py-4 rounded-xl input-shell input-placeholder">
         <input
           type="email"
           placeholder="asinon@kindle.com"
           onChange = {(e) => handleEmail(e.target.value)}
           required
-          className="focus:outline-none bg-transparent w-64"
+          className="focus:outline-none bg-transparent w-64 text-primary"
         />
         <button
           type="submit"
-          className="absolute left-64 top-1/2 -translate-y-1/2 px-4 py-2 bg-[#8B8378] text-white rounded-lg hover:bg-[#6A5F56] transition-colors"
+          className="absolute right-4 top-1/2 -translate-y-1/2 px-4 py-2 rounded-lg accent-button text-sm font-medium"
         >
           ✓
         </button>

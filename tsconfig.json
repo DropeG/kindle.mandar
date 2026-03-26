@@ -1,7 +1,15 @@
 {
-  "files": [],
-  "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
-  ]
+  "compilerOptions": {
+    "allowJs": true,
+    "target": "ES6", // o "ES2015"
+    "module": "commonjs",
+    "outDir": "./dist", // Carpeta donde se guardarán los archivos compilados
+    "rootDir": "./", // Carpeta raíz de tu código fuente
+    "strict": true, // Habilita todas las verificaciones de tipo
+    "esModuleInterop": true // Permite la importación de módulos de ES
+  },
+  "include": [
+    "backend/server.tsx" // Incluye todos los archivos en la carpeta backend
+  ],
+  "exclude": ["node_modules"] // Excluye la carpeta node_modules
 }
